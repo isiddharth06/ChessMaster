@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Play Against AI | ChessMaster
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/ai.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body>
+
+
+    <header>
+
+        <a
+            href="/"
+            class="logo"
+        >
+
+            ♟ ChessMaster
+
+        </a>
+
+
+        <nav>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/play">
+                Play
+            </a>
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/profile">
+                Profile
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+
+        <section class="hero">
+
+
+            <div class="ai-icon">
+
+                🤖
+
+            </div>
+
+
+            <p class="small-title">
+
+                COMPUTER OPPONENT
+
+            </p>
+
+
+            <h1>
+
+                Challenge the Chess AI
+
+            </h1>
+
+
+            <p class="description">
+
+                Select a difficulty level
+                and test your chess skills
+                against the computer.
+
+            </p>
+
+
+        </section>
+
+
+        <section class="difficulty-grid">
+
+
+            <a
+                href="/play?difficulty=easy"
+                class="difficulty-card easy"
+            >
+
+
+                <div class="level-icon">
+
+                    🟢
+
+                </div>
+
+
+                <h2>
+
+                    Easy
+
+                </h2>
+
+
+                <p>
+
+                    The AI makes simple
+                    and mostly random moves.
+
+                </p>
+
+
+                <span>
+
+                    Beginner
+
+                </span>
+
+
+            </a>
+
+
+            <a
+                href="/play?difficulty=medium"
+                class="difficulty-card medium"
+            >
+
+
+                <div class="level-icon">
+
+                    🟡
+
+                </div>
+
+
+                <h2>
+
+                    Medium
+
+                </h2>
+
+
+                <p>
+
+                    The AI looks for useful
+                    moves and captures.
+
+                </p>
+
+
+                <span>
+
+                    Intermediate
+
+                </span>
+
+
+            </a>
+
+
+            <a
+                href="/play?difficulty=hard"
+                class="difficulty-card hard"
+            >
+
+
+                <div class="level-icon">
+
+                    🔴
+
+                </div>
+
+
+                <h2>
+
+                    Hard
+
+                </h2>
+
+
+                <p>
+
+                    A stronger opponent
+                    for advanced players.
+
+                </p>
+
+
+                <span>
+
+                    Advanced
+
+                </span>
+
+
+            </a>
+
+
+        </section>
+
+
+        <section class="information">
+
+
+            <h2>
+
+                How AI Mode Works
+
+            </h2>
+
+
+            <div class="information-grid">
+
+
+                <article>
+
+                    <strong>
+
+                        1
+
+                    </strong>
+
+
+                    <h3>
+
+                        Choose Difficulty
+
+                    </h3>
+
+
+                    <p>
+
+                        Select Easy,
+                        Medium or Hard.
+
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <strong>
+
+                        2
+
+                    </strong>
+
+
+                    <h3>
+
+                        Play White
+
+                    </h3>
+
+
+                    <p>
+
+                        You will play as
+                        the White pieces.
+
+                    </p>
+
+                </article>
+
+
+                <article>
+
+                    <strong>
+
+                        3
+
+                    </strong>
+
+
+                    <h3>
+
+                        AI Responds
+
+                    </h3>
+
+
+                    <p>
+
+                        The computer makes
+                        its move automatically.
+
+                    </p>
+
+                </article>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</body>
+
+</html>

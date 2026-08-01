@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        ChessMaster | Play Chess Online
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<header class="navbar">
+
+
+    <a
+        href="/"
+        class="brand"
+    >
+
+        <span class="brand-icon">
+            ♞
+        </span>
+
+        <span>
+            ChessMaster
+        </span>
+
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="#play">
+            Play
+        </a>
+
+        <a href="#features">
+            Features
+        </a>
+
+
+        {% if session.get("user_id") %}
+
+            <a href="/dashboard">
+                Dashboard
+            </a>
+
+            <a href="/profile">
+                Profile
+            </a>
+
+            <a
+                href="/logout"
+                class="nav-button"
+            >
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="/login">
+                Login
+            </a>
+
+            <a
+                href="/signup"
+                class="nav-button"
+            >
+                Create Account
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<main>
+
+
+<section class="hero">
+
+
+    <div class="hero-content">
+
+
+        <div class="hero-badge">
+
+            ♟ Play • Learn • Improve
+
+        </div>
+
+
+        <h1>
+
+            Master Every Move.
+
+            <span>
+                Challenge Every Mind.
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            Play chess against the computer,
+            challenge a friend, and improve your
+            strategy with every game.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a
+                href="#play"
+                class="primary-button"
+            >
+
+                ▶ Start Playing
+
+            </a>
+
+
+            <a
+                href="#features"
+                class="secondary-button"
+            >
+
+                Explore Features
+
+            </a>
+
+        </div>
+
+
+        <div class="hero-stats">
+
+
+            <div>
+
+                <strong>
+                    ♟
+                </strong>
+
+                <span>
+                    Smart AI
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    3
+                </strong>
+
+                <span>
+                    Difficulty Levels
+                </span>
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    10:00
+                </strong>
+
+                <span>
+                    Game Timer
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <div class="hero-chess">
+
+
+        <div class="chess-preview">
+
+
+            <div class="preview-row">
+
+                <span>♜</span>
+                <span>♞</span>
+                <span>♝</span>
+                <span>♛</span>
+
+            </div>
+
+
+            <div class="preview-row">
+
+                <span>♟</span>
+                <span>♟</span>
+                <span>♟</span>
+                <span>♟</span>
+
+            </div>
+
+
+            <div class="preview-row empty-row">
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <div class="preview-row">
+
+                <span>♙</span>
+                <span>♙</span>
+                <span>♙</span>
+                <span>♙</span>
+
+            </div>
+
+
+            <div class="preview-row">
+
+                <span>♖</span>
+                <span>♘</span>
+                <span>♗</span>
+                <span>♕</span>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="floating-card">
+
+            <span>
+                🧠
+            </span>
+
+            <div>
+
+                <strong>
+                    Smart AI
+                </strong>
+
+                <small>
+                    Ready to challenge you
+                </small>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     PLAY SECTION
+========================= -->
+
+<section
+    id="play"
+    class="play-section"
+>
+
+
+    <div class="section-heading">
+
+
+        <span>
+            CHOOSE YOUR CHALLENGE
+        </span>
+
+
+        <h2>
+
+            How do you want to play?
+
+        </h2>
+
+
+        <p>
+
+            Select an AI difficulty or play
+            locally with a friend.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="difficulty-grid">
+
+
+        <!-- EASY -->
+
+        <a
+            href="/play?difficulty=easy"
+            class="difficulty-card easy-card"
+        >
+
+            <div class="card-top">
+
+                <span class="difficulty-icon">
+
+                    🌱
+
+                </span>
+
+
+                <span class="level-tag">
+
+                    BEGINNER
+
+                </span>
+
+            </div>
+
+
+            <h3>
+
+                Easy
+
+            </h3>
+
+
+            <p>
+
+                A relaxed game with a
+                beginner-friendly computer.
+
+            </p>
+
+
+            <div class="difficulty-meter">
+
+                <span class="active"></span>
+
+                <span></span>
+
+                <span></span>
+
+                <span></span>
+
+                <span></span>
+
+            </div>
+
+
+            <div class="play-card-button">
+
+                Play Easy
+
+                <span>
+                    →
+                </span>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- MEDIUM -->
+
+        <a
+            href="/play?difficulty=medium"
+            class="difficulty-card medium-card"
+        >
+
+            <div class="card-top">
+
+                <span class="difficulty-icon">
+
+                    🧠
+
+                </span>
+
+
+                <span class="level-tag">
+
+                    BALANCED
+
+                </span>
+
+            </div>
+
+
+            <h3>
+
+                Medium
+
+            </h3>
+
+
+            <p>
+
+                A balanced opponent that
+                prefers strong captures.
+
+            </p>
+
+
+            <div class="difficulty-meter">
+
+                <span class="active"></span>
+
+                <span class="active"></span>
+
+                <span class="active"></span>
+
+                <span></span>
+
+                <span></span>
+
+            </div>
+
+
+            <div class="play-card-button">
+
+                Play Medium
+
+                <span>
+                    →
+                </span>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- HARD -->
+
+        <a
+            href="/play?difficulty=hard"
+            class="difficulty-card hard-card"
+        >
+
+            <div class="card-top">
+
+                <span class="difficulty-icon">
+
+                    🔥
+
+                </span>
+
+
+                <span class="level-tag">
+
+                    EXPERT
+
+                </span>
+
+            </div>
+
+
+            <h3>
+
+                Hard
+
+            </h3>
+
+
+            <p>
+
+                A stronger AI that evaluates
+                the board before moving.
+
+            </p>
+
+
+            <div class="difficulty-meter">
+
+                <span class="active"></span>
+
+                <span class="active"></span>
+
+                <span class="active"></span>
+
+                <span class="active"></span>
+
+                <span class="active"></span>
+
+            </div>
+
+
+            <div class="play-card-button">
+
+                Play Hard
+
+                <span>
+                    →
+                </span>
+
+            </div>
+
+        </a>
+
+
+
+        <!-- LOCAL -->
+
+        <a
+            href="/play?difficulty=local"
+            class="difficulty-card local-card"
+        >
+
+            <div class="card-top">
+
+                <span class="difficulty-icon">
+
+                    👥
+
+                </span>
+
+
+                <span class="level-tag">
+
+                    TWO PLAYERS
+
+                </span>
+
+            </div>
+
+
+            <h3>
+
+                Play With Friend
+
+            </h3>
+
+
+            <p>
+
+                Share one screen and play
+                against a friend locally.
+
+            </p>
+
+
+            <div class="players-preview">
+
+                ♔
+
+                <span>
+                    VS
+                </span>
+
+                ♚
+
+            </div>
+
+
+            <div class="play-card-button">
+
+                Start Local Game
+
+                <span>
+                    →
+                </span>
+
+            </div>
+
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section
+    id="features"
+    class="features-section"
+>
+
+
+    <div class="section-heading">
+
+
+        <span>
+            BUILT FOR CHESS PLAYERS
+        </span>
+
+
+        <h2>
+
+            Everything you need to play
+
+        </h2>
+
+
+    </div>
+
+
+    <div class="features-grid">
+
+
+        <article class="feature-card">
+
+            <div>
+                🤖
+            </div>
+
+            <h3>
+                Computer Opponent
+            </h3>
+
+            <p>
+                Play against AI at Easy,
+                Medium, or Hard difficulty.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div>
+                ⏱️
+            </div>
+
+            <h3>
+                Chess Timer
+            </h3>
+
+            <p>
+                Keep track of every move
+                with a 10-minute timer.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div>
+                📊
+            </div>
+
+            <h3>
+                Game Statistics
+            </h3>
+
+            <p>
+                Save games and view your
+                chess activity.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div>
+                ♟
+            </div>
+
+            <h3>
+                Complete Chess Rules
+            </h3>
+
+            <p>
+                Play with legal moves,
+                promotion, checks and draws.
+            </p>
+
+        </article>
+
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+
+    <div>
+
+        <strong>
+            ♞ ChessMaster
+        </strong>
+
+        <p>
+            Play smarter. Improve every game.
+        </p>
+
+    </div>
+
+
+    <p>
+
+        © 2026 ChessMaster
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

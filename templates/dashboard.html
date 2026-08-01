@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Dashboard | ChessMaster
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='css/dashboard.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+
+    <a
+        href="/"
+        class="logo"
+    >
+
+        ♟ ChessMaster
+
+    </a>
+
+
+    <nav class="nav-links">
+
+
+        <a href="/">
+
+            Home
+
+        </a>
+
+
+        <a
+            href="/dashboard"
+            class="active"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a href="/profile">
+
+            Profile
+
+        </a>
+
+
+        <a href="/logout">
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<main class="dashboard-container">
+
+
+    <section class="dashboard-heading">
+
+
+        <div>
+
+
+            <p class="small-title">
+
+                YOUR CHESS JOURNEY
+
+            </p>
+
+
+            <h1>
+
+                Chess Dashboard
+
+            </h1>
+
+
+            <p>
+
+                Track your games, results,
+                and chess progress.
+
+            </p>
+
+
+        </div>
+
+
+        <a
+            href="/"
+            class="play-button"
+        >
+
+            ♟ Play Chess
+
+        </a>
+
+
+    </section>
+
+
+
+    <!-- Statistics -->
+
+
+    <section class="stats-grid">
+
+
+        <article class="stat-card">
+
+
+            <div class="stat-icon">
+
+                🎮
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Total Games
+
+                </span>
+
+
+                <h2>
+
+                    {{ total_games }}
+
+                </h2>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <article class="stat-card">
+
+
+            <div class="stat-icon">
+
+                ♔
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    White Wins
+
+                </span>
+
+
+                <h2>
+
+                    {{ white_wins }}
+
+                </h2>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <article class="stat-card">
+
+
+            <div class="stat-icon">
+
+                ♚
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Black Wins
+
+                </span>
+
+
+                <h2>
+
+                    {{ black_wins }}
+
+                </h2>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <article class="stat-card">
+
+
+            <div class="stat-icon">
+
+                🤝
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Draws
+
+                </span>
+
+
+                <h2>
+
+                    {{ draws }}
+
+                </h2>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <article class="stat-card">
+
+
+            <div class="stat-icon">
+
+                ⏳
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    In Progress
+
+                </span>
+
+
+                <h2>
+
+                    {{ in_progress }}
+
+                </h2>
+
+
+            </div>
+
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- Game History -->
+
+
+    <section class="history-section">
+
+
+        <div class="section-heading">
+
+
+            <div>
+
+
+                <p>
+
+                    GAME RECORDS
+
+                </p>
+
+
+                <h2>
+
+                    Recent Games
+
+                </h2>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        {% if games %}
+
+
+        <div class="table-wrapper">
+
+
+            <table>
+
+
+                <thead>
+
+
+                    <tr>
+
+
+                        <th>
+
+                            Game
+
+                        </th>
+
+
+                        <th>
+
+                            Result
+
+                        </th>
+
+
+                        <th>
+
+                            Moves
+
+                        </th>
+
+
+                        <th>
+
+                            Date
+
+                        </th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+
+                <tbody>
+
+
+                    {% for game in games %}
+
+
+                    <tr>
+
+
+                        <td>
+
+                            <span class="game-number">
+
+                                #{{ game.id }}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+
+                            {% if game.result == "White won" %}
+
+
+                            <span class="result win">
+
+                                White Won
+
+                            </span>
+
+
+                            {% elif game.result == "Black won" %}
+
+
+                            <span class="result win">
+
+                                Black Won
+
+                            </span>
+
+
+                            {% elif game.result.startswith("Draw") %}
+
+
+                            <span class="result draw">
+
+                                Draw
+
+                            </span>
+
+
+                            {% else %}
+
+
+                            <span class="result progress">
+
+                                In Progress
+
+                            </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <td>
+
+                            {{ game.total_moves }}
+
+                        </td>
+
+
+                        <td>
+
+                            {{ game.created_at.strftime(
+                                "%d %b %Y"
+                            ) }}
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-state">
+
+
+            <div>
+
+                ♟
+
+            </div>
+
+
+            <h3>
+
+                No games saved yet
+
+            </h3>
+
+
+            <p>
+
+                Start playing chess and your
+                game history will appear here.
+
+            </p>
+
+
+            <a href="/">
+
+                Play Your First Game
+
+            </a>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+
+<footer>
+
+
+    © 2026 ChessMaster
+
+    <span>
+
+        Improve your strategy. Play smarter.
+
+    </span>
+
+
+</footer>
+
+
+</body>
+
+</html>

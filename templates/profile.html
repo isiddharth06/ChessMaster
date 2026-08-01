@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        My Profile | ChessMaster
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/css/profile.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVIGATION BAR
+========================= -->
+
+<header class="navbar">
+
+
+    <a
+        href="/"
+        class="logo"
+    >
+
+        ♟ ChessMaster
+
+    </a>
+
+
+    <nav class="nav-links">
+
+
+        <a href="/">
+
+            Home
+
+        </a>
+
+
+        <a href="/dashboard">
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="/profile"
+            class="active"
+        >
+
+            Profile
+
+        </a>
+
+
+        <a href="/logout">
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<main class="profile-container">
+
+
+    <!-- =========================
+         PROFILE HEADER
+    ========================== -->
+
+    <section class="profile-header">
+
+
+        <div class="profile-avatar">
+
+            ♟
+
+        </div>
+
+
+        <div class="profile-information">
+
+
+            <p class="profile-label">
+
+                CHESS PLAYER
+
+            </p>
+
+
+            <h1>
+                {{ username }}
+            </h1>
+
+
+            <p class="profile-description">
+
+                Keep playing, improve your
+                strategy, and become a
+                stronger chess player.
+
+            </p>
+
+
+        </div>
+
+
+        <a
+            href="/"
+            class="play-button"
+        >
+
+            ♟ Play Chess
+
+        </a>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         RATING SECTION
+    ========================== -->
+
+    <section class="rating-section">
+
+
+        <article class="rating-card">
+
+
+            <p>
+
+                CURRENT CHESS RATING
+
+            </p>
+
+            <h2>
+                {{ rating }}
+            </h2>
+
+
+            <span>
+
+                Beginner Rating
+
+            </span>
+
+
+        </article>
+
+
+
+        <article class="performance-card">
+
+
+            <div class="performance-top">
+
+
+                <div>
+
+
+                    <p>
+
+                        WIN RATE
+
+                    </p>
+
+
+                    <h2>
+                        {{ win_percentage }}%
+                    </h2>
+
+                </div>
+
+
+                <span class="performance-icon">
+
+                    📈
+
+                </span>
+
+
+            </div>
+
+
+            <div class="progress-bar">
+
+
+                <div
+                id="win-progress"
+                class="progress-fill"
+                ></div>
+
+
+            </div>
+
+
+            <p class="performance-text">
+
+                Your winning percentage
+                from completed games.
+
+            </p>
+
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         GAME STATISTICS
+    ========================== -->
+
+    <section class="statistics-section">
+
+
+        <div class="section-title">
+
+
+            <p>
+
+                PLAYER STATISTICS
+
+            </p>
+
+
+            <h2>
+
+                Your Performance
+
+            </h2>
+
+
+        </div>
+
+
+        <div class="statistics-grid">
+
+
+            <!-- Total Games -->
+
+            <article class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    🎮
+
+                </div>
+
+
+                <p>
+
+                    Total Games
+
+                </p>
+
+
+                <h3>
+
+                    {{ total_games }}
+
+                </h3>
+
+
+            </article>
+
+
+
+            <!-- Wins -->
+
+            <article class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    🏆
+
+                </div>
+
+
+                <p>
+
+                    Wins
+
+                </p>
+
+
+                <h3>
+
+                     {{ wins }}
+
+                </h3>
+
+
+            </article>
+
+
+
+            <!-- Losses -->
+
+            <article class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    💔
+
+                </div>
+
+
+                <p>
+
+                    Losses
+
+                </p>
+
+
+                <h3>
+
+                    {{ losses }}
+
+
+                </h3>
+
+
+            </article>
+
+
+
+            <!-- Draws -->
+
+            <article class="stat-card">
+
+
+                <div class="stat-icon">
+
+                    🤝
+
+                </div>
+
+
+                <p>
+
+                    Draws
+
+                </p>
+
+
+                <h3>
+
+                    {{ draws}}
+
+                </h3>
+
+
+            </article>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         ACHIEVEMENTS
+    ========================== -->
+
+    <section class="achievement-section">
+
+
+        <div class="section-title">
+
+
+            <p>
+
+                CHESS ACHIEVEMENTS
+
+            </p>
+
+
+            <h2>
+
+                Your Badges
+
+            </h2>
+
+
+        </div>
+
+
+
+        <div class="achievement-grid">
+
+
+            <!-- Achievement 1 -->
+
+            <article class="achievement-card">
+
+
+                <div>
+
+                    ♟
+
+                </div>
+
+
+                <h3>
+
+                    First Move
+
+                </h3>
+
+
+                <p>
+
+                    Play your first chess game.
+
+                </p>
+
+
+                <span class="locked">
+
+                    🔒 Locked
+
+                </span>
+
+
+            </article>
+
+
+
+            <!-- Achievement 2 -->
+
+            <article class="achievement-card">
+
+
+                <div>
+
+                    🏆
+
+                </div>
+
+
+                <h3>
+
+                    First Victory
+
+                </h3>
+
+
+                <p>
+
+                    Win your first chess game.
+
+                </p>
+
+
+                <span class="locked">
+
+                    🔒 Locked
+
+                </span>
+
+
+            </article>
+
+
+
+            <!-- Achievement 3 -->
+
+            <article class="achievement-card">
+
+
+                <div>
+
+                    🔥
+
+                </div>
+
+
+                <h3>
+
+                    Chess Enthusiast
+
+                </h3>
+
+
+                <p>
+
+                    Play 10 chess games.
+
+                </p>
+
+
+                <span class="locked">
+
+                    🔒 Locked
+
+                </span>
+
+
+            </article>
+
+
+
+            <!-- Achievement 4 -->
+
+            <article class="achievement-card">
+
+
+                <div>
+
+                    👑
+
+                </div>
+
+
+                <h3>
+
+                    Chess Champion
+
+                </h3>
+
+
+                <p>
+
+                    Win 10 chess games.
+
+                </p>
+
+
+                <span class="locked">
+
+                    🔒 Locked
+
+                </span>
+
+
+            </article>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+
+    © 2026 ChessMaster
+
+
+    <span>
+
+        Learn. Play. Improve.
+
+    </span>
+
+
+</footer>
+
+<script>
+
+    const winPercentage =
+        Number(
+            "{{ win_percentage }}"
+        );
+
+
+    const progressBar =
+        document.getElementById(
+            "win-progress"
+        );
+
+
+    if (
+        progressBar
+    ) {
+
+        progressBar.style.width =
+            winPercentage
+            +
+            "%";
+
+    }
+
+</script>
+
+
+</body>
+
+</html>

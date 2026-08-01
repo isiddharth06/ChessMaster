@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Play Chess | ChessMaster
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/chess.css') }}"
+    >
+
+</head>
+
+
+<body data-difficulty="{{ difficulty }}">
+
+
+    <!-- Header -->
+
+    <header>
+
+        <a
+            href="/"
+            class="logo"
+        >
+            ♟ ChessMaster
+        </a>
+
+
+        <a
+            href="/"
+            class="home-button"
+        >
+            ← Home
+        </a>
+
+    </header>
+
+
+    <main>
+
+
+        <section class="game-layout">
+
+
+            <!-- =========================
+                 LEFT GAME INFORMATION
+            ========================== -->
+
+            <aside class="side-panel">
+
+                <h2>
+                    Game Information
+                </h2>
+
+
+                <p id="turn-text">
+
+                    White's Turn
+
+                </p>
+
+
+                <div class="captured-box">
+
+                    <h3>
+                        Captured by White
+                    </h3>
+
+
+                    <div id="white-captured">
+
+                    </div>
+
+                </div>
+
+
+                <div class="captured-box">
+
+                    <h3>
+                        Captured by Black
+                    </h3>
+
+
+                    <div id="black-captured">
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+
+            <!-- =========================
+                 CENTRE CHESS AREA
+            ========================== -->
+
+            <section class="chess-area">
+
+
+                <!-- Game mode -->
+
+                <p class="game-mode">
+
+                    {% if difficulty == "easy" %}
+
+                        🤖 AI Mode: Easy
+
+                    {% elif difficulty == "medium" %}
+
+                        🤖 AI Mode: Medium
+
+                    {% elif difficulty == "hard" %}
+
+                        🤖 AI Mode: Hard
+
+                    {% else %}
+
+                        👥 Local Two-Player Mode
+
+                    {% endif %}
+
+                </p>
+                
+
+                <div
+                    id="game-status"
+                    class="game-status"
+                >
+                    Game in progress
+                </div>
+
+
+                <!-- Black player timer -->
+
+                <div class="player-box black-player">
+
+                    <span>
+                        Black
+                    </span>
+
+
+                    <strong id="black-timer">
+
+                        10:00
+
+                    </strong>
+
+                </div>
+
+
+                <!-- Chessboard -->
+
+                <div id="chessboard">
+
+                </div>
+
+
+                <!-- White player timer -->
+
+                <div class="player-box white-player">
+
+                    <span>
+                        White
+                    </span>
+
+
+                    <strong id="white-timer">
+
+                        10:00
+
+                    </strong>
+
+                </div>
+
+
+                <!-- Game controls -->
+
+                <div class="game-buttons">
+
+
+                    <button id="save-button">
+
+                        💾 Save Game
+
+                    </button>
+
+
+                    <button id="undo-button">
+
+                        ↩ Undo
+
+                    </button>
+
+
+                    <button id="reset-button">
+
+                        🔄 New Game
+
+                    </button>
+
+                    <button id="resign-button">
+                        🚩 Resign
+                    </button>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =========================
+                 RIGHT MOVE HISTORY
+            ========================== -->
+
+            <aside class="side-panel">
+
+                <h2>
+                    Move History
+                </h2>
+
+
+                <div id="move-history">
+
+                    No moves yet
+
+                </div>
+
+            </aside>
+
+
+        </section>
+
+        
+    </main>
+
+      <!-- Pawn Promotion Popup -->
+
+<div
+    id="promotion-modal"
+    class="promotion-modal"
+>
+
+    <div class="promotion-card">
+
+        <h2>
+            Choose Promotion
+        </h2>
+
+        <p>
+            Select the piece for your pawn.
+        </p>
+
+
+        <div class="promotion-options">
+
+            <button
+                class="promotion-piece"
+                data-piece="q"
+            >
+                ♕
+                <span>
+                    Queen
+                </span>
+            </button>
+
+
+            <button
+                class="promotion-piece"
+                data-piece="r"
+            >
+                ♖
+                <span>
+                    Rook
+                </span>
+            </button>
+
+
+            <button
+                class="promotion-piece"
+                data-piece="b"
+            >
+                ♗
+                <span>
+                    Bishop
+                </span>
+            </button>
+
+
+            <button
+                class="promotion-piece"
+                data-piece="n"
+            >
+                ♘
+                <span>
+                    Knight
+                </span>
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+   <!-- Game Over Popup -->
+
+<div
+    id="game-over-modal"
+    class="game-over-modal"
+>
+
+    <div class="game-over-card">
+
+        <div
+            id="game-over-icon"
+            class="game-over-icon"
+        >
+            🏆
+        </div>
+
+
+        <h2 id="game-over-title">
+
+            Game Over
+
+        </h2>
+
+
+        <p id="game-over-message">
+
+            The game has ended.
+
+        </p>
+
+
+        <button
+            id="play-again-button"
+            type="button"
+        >
+
+            🔄 Play Again
+
+        </button>
+
+
+        <a
+            href="/"
+            class="popup-home-button"
+        >
+
+            🏠 Go Home
+
+        </a>
+
+    </div>
+
+</div>
+
+
+    <!-- Chess library -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"
+    ></script>
+
+
+    <!-- Your chess JavaScript -->
+
+    <script
+        src="{{ url_for(
+            'static',
+            filename='js/chess.js'
+        ) }}"
+    ></script>
+
+
+</body>
+
+</html>

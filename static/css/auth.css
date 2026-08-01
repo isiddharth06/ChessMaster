@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            135deg,
+            #08111f,
+            #1d3557
+        );
+}
+
+
+.auth-container {
+    width: 100%;
+
+    padding: 25px;
+}
+
+
+.auth-card {
+    width: 100%;
+
+    max-width: 430px;
+
+    margin: auto;
+
+    padding: 45px 40px;
+
+    border:
+        1px solid
+        #31455e;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    color: white;
+
+    background-color:
+        #111f32;
+
+    box-shadow:
+        0 20px 60px
+        rgba(
+            0,
+            0,
+            0,
+            0.5
+        );
+}
+
+
+.logo {
+    display: inline-block;
+
+    margin-bottom: 30px;
+
+    color: #f4c542;
+
+    font-size: 27px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+
+.auth-card h1 {
+    margin-bottom: 12px;
+
+    font-size: 30px;
+}
+
+
+.subtitle {
+    margin-bottom: 30px;
+
+    color: #aeb9c9;
+
+    line-height: 1.5;
+}
+
+
+form {
+    text-align: left;
+}
+
+
+label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #d7deea;
+
+    font-size: 15px;
+}
+
+
+input {
+    width: 100%;
+
+    margin-bottom: 22px;
+
+    padding: 14px;
+
+    border:
+        1px solid
+        #3a4d65;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    color: white;
+
+    background-color:
+        #0b1423;
+
+    font-size: 16px;
+}
+
+
+input:focus {
+    border-color:
+        #f4c542;
+}
+
+
+button {
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    color: #101820;
+
+    background-color:
+        #f4c542;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+
+button:hover {
+    background-color:
+        #ffd968;
+}
+
+
+.bottom-text {
+    margin-top: 25px;
+
+    color: #aeb9c9;
+}
+
+
+.bottom-text a {
+    color: #f4c542;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+
+@media screen and (max-width: 500px) {
+
+    .auth-card {
+        padding:
+            35px
+            22px;
+    }
+
+}
+.message {
+    margin-bottom: 20px;
+
+    padding: 12px;
+
+    border-radius: 8px;
+
+    color: #fff4c4;
+
+    background-color: #26384d;
+
+    border: 1px solid #f4c542;
+
+    font-size: 14px;
+}

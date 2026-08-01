@@ -1,0 +1,1957 @@
+/* =====================================
+   CHESSMASTER - CHESS PAGE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+
+body {
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #08111f,
+            #182b45
+        );
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+    min-height: 82px;
+
+    padding:
+        18px
+        7%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.07
+        );
+
+    background-color:
+        #0b1423;
+}
+
+
+.logo {
+    color: #f4c542;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+
+.home-button {
+    padding:
+        11px
+        19px;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.08
+        );
+
+    border-radius: 9px;
+
+    color: #ffffff;
+
+    background-color:
+        #24364d;
+
+    text-decoration: none;
+
+    transition:
+        background-color
+        0.2s ease,
+        transform
+        0.2s ease;
+}
+
+
+.home-button:hover {
+    background-color:
+        #344f70;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =====================================
+   MAIN
+===================================== */
+
+main {
+    width: 100%;
+
+    padding:
+        32px
+        20px
+        50px;
+}
+
+
+/* =====================================
+   GAME LAYOUT
+===================================== */
+
+.game-layout {
+    width: 100%;
+
+    max-width: 1420px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(
+            210px,
+            250px
+        )
+        minmax(
+            460px,
+            600px
+        )
+        minmax(
+            210px,
+            250px
+        );
+
+    align-items: start;
+
+    justify-content: center;
+
+    column-gap: 24px;
+
+    row-gap: 24px;
+}
+
+
+/* =====================================
+   SIDE PANELS
+===================================== */
+
+.side-panel {
+    width: 100%;
+
+    min-height: 330px;
+
+    padding: 24px;
+
+    border:
+        1px solid
+        #2d4059;
+
+    border-radius: 15px;
+
+    background-color:
+        #111f32;
+
+    box-shadow:
+        0
+        15px
+        40px
+        rgba(
+            0,
+            0,
+            0,
+            0.35
+        );
+}
+
+
+.side-panel h2 {
+    margin-bottom: 20px;
+
+    color: #f4c542;
+
+    font-size: 22px;
+}
+
+
+#turn-text {
+    margin-bottom: 25px;
+
+    color: #d6deea;
+
+    font-size: 18px;
+
+    font-weight: bold;
+}
+
+
+.captured-box {
+    margin-top: 20px;
+
+    padding-top: 15px;
+
+    border-top:
+        1px solid
+        #2d4059;
+}
+
+
+.captured-box h3 {
+    margin-bottom: 12px;
+
+    color: #aeb9c9;
+
+    font-size: 15px;
+}
+
+
+#white-captured,
+#black-captured {
+    min-height: 35px;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 4px;
+
+    color: #ffffff;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 29px;
+}
+
+
+/* =====================================
+   AI / GAME MODE
+===================================== */
+
+.game-mode {
+    width: 100%;
+
+    margin:
+        0
+        0
+        12px;
+
+    color: #f4c542;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    text-align: center;
+}
+
+/* =====================================
+   CHESS AREA
+===================================== */
+
+.chess-area {
+    grid-column: 2;
+
+    grid-row: 1 / span 2;
+
+    width: 100%;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+}
+
+
+/* =====================================
+   PLAYER TIMER
+===================================== */
+
+.player-box {
+    width: 100%;
+
+    max-width: 580px;
+
+    min-height: 65px;
+
+    margin:
+        9px
+        0;
+
+    padding:
+        14px
+        20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.06
+        );
+
+    border-radius: 11px;
+
+    background-color:
+        #111f32;
+
+    box-shadow:
+        0
+        8px
+        25px
+        rgba(
+            0,
+            0,
+            0,
+            0.30
+        );
+}
+
+
+.player-box span {
+    color: #c7d0dc;
+
+    font-size: 17px;
+
+    font-weight: bold;
+}
+
+
+.player-box strong {
+    color: #f4c542;
+
+    font-size: 24px;
+}
+
+
+/* =====================================
+   CHESSBOARD
+===================================== */
+
+#chessboard {
+    width: 580px;
+
+    height: 580px;
+
+    max-width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            8,
+            1fr
+        );
+
+    grid-template-rows:
+        repeat(
+            8,
+            1fr
+        );
+
+    overflow: hidden;
+
+    border:
+        8px solid
+        #4a3326;
+
+    box-shadow:
+        0
+        20px
+        50px
+        rgba(
+            0,
+            0,
+            0,
+            0.60
+        );
+}
+
+
+/* =====================================
+   CHESS SQUARES
+===================================== */
+
+.square {
+    width: 100%;
+
+    height: 100%;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 55px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition:
+        filter
+        0.15s ease;
+}
+
+
+.square:hover {
+    filter:
+        brightness(1.08);
+}
+
+
+.light-square {
+    background-color:
+        #f0d9b5;
+}
+
+
+.dark-square {
+    background-color:
+        #a96f4d;
+}
+
+
+.selected {
+    box-shadow:
+        inset
+        0
+        0
+        0
+        5px
+        #f4c542;
+}
+
+
+.legal-move::after {
+    width: 18px;
+
+    height: 18px;
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    content: "";
+
+    background-color:
+        rgba(
+            25,
+            130,
+            65,
+            0.80
+        );
+}
+
+
+/* =====================================
+   GAME BUTTONS
+===================================== */
+
+.game-buttons {
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding-bottom: 20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+}
+
+
+.game-buttons button {
+    min-width: 115px;
+
+    padding:
+        13px
+        20px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    color: #101820;
+
+    background-color:
+        #f4c542;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background-color
+        0.2s ease,
+        transform
+        0.2s ease;
+}
+
+
+.game-buttons button:hover {
+    background-color:
+        #ffd968;
+
+    transform:
+        translateY(-2px);
+}
+
+
+.game-buttons button:active {
+    transform:
+        translateY(0);
+}
+
+
+/* =====================================
+   MOVE HISTORY
+===================================== */
+
+#move-history {
+    min-height: 250px;
+
+    max-height: 550px;
+
+    overflow-y: auto;
+
+    padding-right: 5px;
+
+    color: #d7deea;
+
+    line-height: 1.9;
+}
+
+
+.move-row {
+    padding: 7px;
+
+    border-bottom:
+        1px solid
+        #26384d;
+}
+
+
+/* =====================================
+   LAPTOP RESPONSIVE
+===================================== */
+
+@media screen and (
+    max-width: 1250px
+) {
+
+    .game-layout {
+
+        grid-template-columns:
+            230px
+            minmax(
+                480px,
+                620px
+            );
+
+        column-gap: 25px;
+
+    }
+
+
+    .game-layout
+    > .side-panel:last-child {
+
+        grid-column:
+            1 / -1;
+
+        max-width: 850px;
+
+        margin: 0 auto;
+
+    }
+
+
+    #chessboard {
+
+        width:
+            min(
+                58vw,
+                590px
+            );
+
+        height:
+            min(
+                58vw,
+                590px
+            );
+
+    }
+
+}
+
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media screen and (
+    max-width: 950px
+) {
+
+    main {
+
+        padding:
+            25px
+            15px
+            40px;
+
+    }
+
+
+    .game-layout {
+
+        grid-template-columns:
+            1fr;
+
+        gap: 20px;
+
+    }
+
+
+    .side-panel,
+    .game-mode,
+    .chess-area {
+
+        grid-column: 1;
+
+    }
+
+
+    .side-panel {
+
+        width: 620px;
+
+        max-width: 95vw;
+
+        min-height: auto;
+
+        margin: 0 auto;
+
+    }
+
+
+    .game-mode {
+
+        margin:
+            0
+            auto
+            -8px;
+
+    }
+
+
+    #chessboard {
+
+        width:
+            min(
+                90vw,
+                620px
+            );
+
+        height:
+            min(
+                90vw,
+                620px
+            );
+
+    }
+
+
+    .player-box {
+
+        width:
+            min(
+                90vw,
+                620px
+            );
+
+    }
+
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media screen and (
+    max-width: 600px
+) {
+
+    header {
+
+        min-height: 70px;
+
+        padding:
+            14px
+            16px;
+
+    }
+
+
+    .logo {
+
+        font-size: 22px;
+
+    }
+
+
+    .home-button {
+
+        padding:
+            9px
+            13px;
+
+        font-size: 14px;
+
+    }
+
+
+    main {
+
+        padding:
+            18px
+            8px
+            30px;
+
+    }
+
+
+    .side-panel {
+
+        padding: 19px;
+
+        border-radius: 12px;
+
+    }
+
+
+    #chessboard {
+
+        width: 94vw;
+
+        height: 94vw;
+
+        border-width: 5px;
+
+    }
+
+
+    .square {
+
+        font-size:
+            clamp(
+                24px,
+                9vw,
+                42px
+            );
+
+    }
+
+
+    .player-box {
+
+        width: 94vw;
+
+        min-height: 57px;
+
+        padding:
+            12px
+            16px;
+
+    }
+
+
+    .player-box strong {
+
+        font-size: 21px;
+
+    }
+
+
+    .game-buttons {
+
+        gap: 9px;
+
+    }
+
+
+    .game-buttons button {
+
+        min-width: 92px;
+
+        padding:
+            12px
+            11px;
+
+        font-size: 13px;
+
+    }
+
+}
+
+/* ================================
+   GAME STATUS
+================================ */
+
+.game-status {
+
+    width: 100%;
+
+    max-width: 580px;
+
+    min-height: 42px;
+
+    margin:
+        0
+        auto
+        14px;
+
+    padding:
+        10px
+        18px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+        1px
+        solid
+        rgba(
+            244,
+            197,
+            66,
+            0.35
+        );
+
+    border-radius: 12px;
+
+    background:
+        rgba(
+            244,
+            197,
+            66,
+            0.08
+        );
+
+    color: #f4c542;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    transition:
+        0.25s
+        ease;
+
+}
+
+
+/* King is in check */
+
+.game-status.check {
+
+    color: #ff8a8a;
+
+    border-color:
+        rgba(
+            255,
+            90,
+            90,
+            0.6
+        );
+
+    background:
+        rgba(
+            255,
+            70,
+            70,
+            0.12
+        );
+
+}
+
+
+/* Game finished */
+
+.game-status.finished {
+
+    color: #ffffff;
+
+    border-color:
+        rgba(
+            90,
+            220,
+            150,
+            0.65
+        );
+
+    background:
+        rgba(
+            50,
+            180,
+            110,
+            0.15
+        );
+
+}
+
+/* ================================
+   KING IN CHECK
+================================ */
+
+.king-in-check {
+
+    background:
+        rgba(
+            255,
+            50,
+            50,
+            0.75
+        ) !important;
+
+    box-shadow:
+        inset
+        0
+        0
+        0
+        4px
+        rgba(
+            255,
+            255,
+            255,
+            0.65
+        ),
+        0
+        0
+        18px
+        rgba(
+            255,
+            40,
+            40,
+            0.9
+        );
+
+    animation:
+        checkPulse
+        0.9s
+        infinite
+        alternate;
+
+}
+
+
+@keyframes checkPulse {
+
+    from {
+
+        transform:
+            scale(
+                1
+            );
+
+    }
+
+
+    to {
+
+        transform:
+            scale(
+                0.96
+            );
+
+    }
+
+}
+
+/* ================================
+   PAWN PROMOTION POPUP
+================================ */
+
+.promotion-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+    background:
+        rgba(
+            0,
+            0,
+            0,
+            0.75
+        );
+
+    backdrop-filter:
+        blur(
+            7px
+        );
+
+}
+
+
+.promotion-modal.show {
+
+    display: flex;
+
+}
+
+
+.promotion-card {
+
+    width: 100%;
+
+    max-width: 480px;
+
+    padding:
+        30px;
+
+    border:
+        1px
+        solid
+        rgba(
+            244,
+            197,
+            66,
+            0.45
+        );
+
+    border-radius:
+        22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1b2435,
+            #0e1420
+        );
+
+    box-shadow:
+        0
+        25px
+        70px
+        rgba(
+            0,
+            0,
+            0,
+            0.65
+        );
+
+    text-align:
+        center;
+
+}
+
+
+.promotion-card h2 {
+
+    margin:
+        0
+        0
+        8px;
+
+    color:
+        #f4c542;
+
+    font-size:
+        26px;
+
+}
+
+
+.promotion-card p {
+
+    margin:
+        0
+        0
+        25px;
+
+    color:
+        #aeb8c8;
+
+}
+
+
+.promotion-options {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            4,
+            1fr
+        );
+
+    gap:
+        12px;
+
+}
+
+
+.promotion-piece {
+
+    min-height:
+        105px;
+
+    padding:
+        12px
+        8px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    border:
+        1px
+        solid
+        rgba(
+            255,
+            255,
+            255,
+            0.12
+        );
+
+    border-radius:
+        15px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.06
+        );
+
+    color:
+        white;
+
+    font-size:
+        45px;
+
+    cursor:
+        pointer;
+
+    transition:
+        0.2s
+        ease;
+
+}
+
+
+.promotion-piece span {
+
+    color:
+        #c8d0dc;
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+
+}
+
+
+.promotion-piece:hover {
+
+    transform:
+        translateY(
+            -5px
+        );
+
+    border-color:
+        #f4c542;
+
+    background:
+        rgba(
+            244,
+            197,
+            66,
+            0.13
+        );
+
+    box-shadow:
+        0
+        10px
+        25px
+        rgba(
+            244,
+            197,
+            66,
+            0.15
+        );
+
+}
+
+
+@media (
+    max-width: 500px
+) {
+
+    .promotion-card {
+
+        padding:
+            22px
+            14px;
+
+    }
+
+
+    .promotion-options {
+
+        gap:
+            8px;
+
+    }
+
+
+    .promotion-piece {
+
+        min-height:
+            85px;
+
+        font-size:
+            35px;
+
+    }
+
+}
+
+/* =================================
+   GAME OVER POPUP
+================================= */
+
+.game-over-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 6000;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+    background:
+        rgba(
+            4,
+            8,
+            15,
+            0.82
+        );
+
+    backdrop-filter:
+        blur(
+            8px
+        );
+
+}
+
+
+.game-over-modal.show {
+
+    display: flex;
+
+    animation:
+        modalFadeIn
+        0.25s
+        ease;
+
+}
+
+
+.game-over-card {
+
+    width: 100%;
+
+    max-width: 460px;
+
+    padding:
+        38px
+        32px;
+
+    border:
+        1px
+        solid
+        rgba(
+            244,
+            197,
+            66,
+            0.5
+        );
+
+    border-radius:
+        24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #202b40,
+            #0d1421
+        );
+
+    box-shadow:
+        0
+        30px
+        90px
+        rgba(
+            0,
+            0,
+            0,
+            0.75
+        );
+
+    text-align:
+        center;
+
+    animation:
+        cardAppear
+        0.3s
+        ease;
+
+}
+
+
+.game-over-icon {
+
+    width: 82px;
+
+    height: 82px;
+
+    margin:
+        0
+        auto
+        20px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+        1px
+        solid
+        rgba(
+            244,
+            197,
+            66,
+            0.4
+        );
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            244,
+            197,
+            66,
+            0.12
+        );
+
+    font-size:
+        42px;
+
+    box-shadow:
+        0
+        0
+        30px
+        rgba(
+            244,
+            197,
+            66,
+            0.2
+        );
+
+}
+
+
+.game-over-card h2 {
+
+    margin:
+        0
+        0
+        12px;
+
+    color:
+        #f4c542;
+
+    font-size:
+        30px;
+
+}
+
+
+.game-over-card p {
+
+    margin:
+        0
+        0
+        28px;
+
+    color:
+        #c3ccda;
+
+    font-size:
+        16px;
+
+    line-height:
+        1.6;
+
+}
+
+
+.game-over-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap:
+        14px;
+
+}
+
+
+#play-again-button,
+.game-home-button {
+
+    min-width:
+        145px;
+
+    padding:
+        13px
+        18px;
+
+    border:
+        none;
+
+    border-radius:
+        11px;
+
+    font-size:
+        14px;
+
+    font-weight:
+        700;
+
+    cursor:
+        pointer;
+
+    text-decoration:
+        none;
+
+    transition:
+        0.2s
+        ease;
+
+}
+
+
+#play-again-button {
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4c542,
+            #d99d1e
+        );
+
+    color:
+        #111827;
+
+}
+
+
+#play-again-button:hover {
+
+    transform:
+        translateY(
+            -3px
+        );
+
+    box-shadow:
+        0
+        10px
+        25px
+        rgba(
+            244,
+            197,
+            66,
+            0.3
+        );
+
+}
+
+
+.game-home-button {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+        1px
+        solid
+        rgba(
+            255,
+            255,
+            255,
+            0.15
+        );
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.07
+        );
+
+    color:
+        #ffffff;
+
+}
+
+
+.game-home-button:hover {
+
+    transform:
+        translateY(
+            -3px
+        );
+
+    border-color:
+        rgba(
+            244,
+            197,
+            66,
+            0.55
+        );
+
+    color:
+        #f4c542;
+
+}
+
+
+@keyframes modalFadeIn {
+
+    from {
+
+        opacity:
+            0;
+
+    }
+
+
+    to {
+
+        opacity:
+            1;
+
+    }
+
+}
+
+
+@keyframes cardAppear {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(
+                25px
+            )
+            scale(
+                0.94
+            );
+
+    }
+
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(
+                0
+            )
+            scale(
+                1
+            );
+
+    }
+
+}
+
+
+/* Mobile */
+
+@media (
+    max-width: 520px
+) {
+
+    .game-over-card {
+
+        padding:
+            30px
+            18px;
+
+    }
+
+
+    .game-over-buttons {
+
+        flex-direction:
+            column;
+
+    }
+
+
+    #play-again-button,
+    .game-home-button {
+
+        width:
+            100%;
+
+    }
+
+}
+/* ================================
+   RESIGN BUTTON
+================================ */
+
+#resign-button {
+
+    background:
+        linear-gradient(
+            135deg,
+            #d94b4b,
+            #a92f2f
+        );
+
+    color:
+        #ffffff;
+
+}
+
+
+#resign-button:hover {
+
+    transform:
+        translateY(
+            -3px
+        );
+
+    box-shadow:
+        0
+        10px
+        25px
+        rgba(
+            220,
+            60,
+            60,
+            0.28
+        );
+
+}
+
+/* ================================
+   GAME OVER POPUP
+================================ */
+
+.game-over-modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+    background:
+        rgba(
+            4,
+            10,
+            20,
+            0.82
+        );
+
+    backdrop-filter:
+        blur(8px);
+
+    z-index: 9999;
+
+}
+
+
+.game-over-modal.show {
+
+    display: flex;
+
+}
+
+
+.game-over-card {
+
+    width: min(
+        430px,
+        100%
+    );
+
+    padding:
+        42px
+        32px;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(
+            255,
+            211,
+            102,
+            0.45
+        );
+
+    border-radius:
+        24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1d2d43,
+            #101b2b
+        );
+
+    box-shadow:
+        0 25px 80px
+        rgba(
+            0,
+            0,
+            0,
+            0.6
+        );
+
+}
+
+
+.game-over-icon {
+
+    font-size:
+        64px;
+
+    margin-bottom:
+        16px;
+
+}
+
+
+.game-over-card h2 {
+
+    margin:
+        0
+        0
+        12px;
+
+    color:
+        #ffd166;
+
+    font-size:
+        32px;
+
+}
+
+
+.game-over-card p {
+
+    margin:
+        0
+        0
+        28px;
+
+    color:
+        #d5ddeb;
+
+    font-size:
+        18px;
+
+    line-height:
+        1.6;
+
+}
+
+
+#play-again-button {
+
+    width:
+        100%;
+
+    border:
+        none;
+
+    border-radius:
+        12px;
+
+    padding:
+        15px;
+
+    cursor:
+        pointer;
+
+    color:
+        #172235;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffd166,
+            #f5b942
+        );
+
+    font-size:
+        17px;
+
+    font-weight:
+        800;
+
+}
+
+
+.popup-home-button {
+
+    display:
+        block;
+
+    margin-top:
+        14px;
+
+    color:
+        #b8c5d8;
+
+    text-decoration:
+        none;
+
+    font-weight:
+        700;
+
+}
