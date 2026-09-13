@@ -1,5 +1,12 @@
 from datetime import datetime
 
+import os
+
+from dotenv import load_dotenv
+
+from google import genai
+
+
 from flask import (
     Flask,
     render_template,
@@ -19,6 +26,14 @@ from werkzeug.security import (
 
 
 app = Flask(__name__)
+
+load_dotenv()
+
+gemini_client = genai.Client(
+    api_key=os.getenv("GEMINI_API_KEY")
+)
+
+gemini_api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
 
 app.config["SECRET_KEY"] = "change-this-to-a-secret-key"
@@ -710,13 +725,160 @@ def save_game_result():
         "Game result saved successfully"
 
     }
-with app.app_context():
 
-    db.create_all()
 
+@app.route(
+    "/chat",
+    methods=["POST"]
+)
+def chat():
+
+    try:
+
+        if not gemini_api_key:
+
+            return {
+
+                "success": False,
+
+                "message":
+                "The AI assistant is not configured. Set GEMINI_API_KEY in the environment."
+
+            }, 503
+
+        data = request.get_json()
+
+
+        if not data:
+
+            return {
+
+                "success": False,
+
+                "message":
+                "No data received"
+
+            }, 400
+
+
+        user_message = data.get(
+            "message",
+            ""
+        ).strip()
+
+
+        if not user_message:
+
+            return {
+
+                "success": False,
+
+                "message":
+                "Please enter a message"
+
+            }, 400
+
+
+        prompt = f"""
+You are ChessMaster Assistant, a friendly and intelligent AI assistant.
+
+You are part of the ChessMaster application, but you can answer
+both chess-related and general questions.
+
+You can help users with topics such as:
+
+- Chess
+- Programming
+- Python
+- JavaScript
+- Technology
+- Computers
+- Education
+- General knowledge
+- Science
+- History
+- Everyday questions
+
+Give clear, helpful, and accurate answers.
+
+If a user asks a question unrelated to chess, answer it normally.
+Do not refuse a question simply because it is not about chess.
+
+Keep answers reasonably concise unless the user requests
+a detailed explanation.
+
+User question:
+{user_message}
+"""
+
+
+        chat_session = gemini_client.chats.create(
+
+            model="gemini-2.5-flash"
+
+        )
+
+        response = chat_session.send_message(
+
+            message=prompt
+
+        )
+
+
+        if not response.text:
+
+            return {
+
+                "success": False,
+
+                "message":
+                "The AI assistant returned an empty response."
+
+            }, 502
+
+        return {
+
+            "success": True,
+
+            "response":
+            response.text
+
+        }
+
+
+    except Exception as error:
+
+        print(
+            "Gemini Error:",
+            error
+        )
+
+        if "UNAUTHENTICATED" in str(error) or "401" in str(error):
+
+            return {
+
+                "success": False,
+
+                "message":
+                "GEMINI_API_KEY is invalid or expired. Create a new Gemini API key."
+
+            }, 503
+
+
+        return {
+
+            "success": False,
+
+            "message":
+            "Sorry, the AI assistant is temporarily unavailable."
+
+        }, 500
 
 if __name__ == "__main__":
 
+    with app.app_context():
+
+        db.create_all()
     app.run(
         host="0.0.0.0",
         port=5001,

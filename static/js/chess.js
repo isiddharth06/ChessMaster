@@ -2771,5 +2771,407 @@ function showGameOverModal(
     );
 
 }
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
 
+        const chatbotToggle =
+            document.getElementById(
+                "chatbot-toggle"
+            );
+
+
+        const chatbotWindow =
+            document.getElementById(
+                "chatbot-window"
+            );
+
+
+        const chatbotClose =
+            document.getElementById(
+                "chatbot-close"
+            );
+
+
+        const chatbotInput =
+            document.getElementById(
+                "chatbot-input"
+            );
+
+
+        const chatbotSend =
+            document.getElementById(
+                "chatbot-send"
+            );
+
+
+        const chatbotMessages =
+            document.getElementById(
+                "chatbot-messages"
+            );
+
+
+        /* Open Chatbot */
+
+        if (
+            chatbotToggle
+            &&
+            chatbotWindow
+        ) {
+
+            chatbotToggle.addEventListener(
+                "click",
+                function () {
+
+                    chatbotWindow.classList.toggle(
+                        "show"
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* Close Chatbot */
+
+        if (
+            chatbotClose
+            &&
+            chatbotWindow
+        ) {
+
+            chatbotClose.addEventListener(
+                "click",
+                function () {
+
+                    chatbotWindow.classList.remove(
+                        "show"
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* Send Message */
+
+        function sendChatMessage() {
+
+            const message =
+                chatbotInput.value.trim();
+
+
+            if (
+                message === ""
+            ) {
+
+                return;
+
+            }
+
+
+            /* User Message */
+
+            const userMessage =
+                document.createElement(
+                    "div"
+                );
+
+
+            userMessage.className =
+                "user-message";
+
+
+            userMessage.innerHTML =
+
+                '<div class="message-text">' +
+
+                message +
+
+                '</div>';
+
+
+            chatbotMessages.appendChild(
+                userMessage
+            );
+
+
+            chatbotInput.value =
+                "";
+
+
+            /* Get Bot Response */
+
+            setTimeout(
+                function () {
+
+                    const botResponse =
+                        getChessResponse(
+                            message
+                        );
+
+
+                    const botMessage =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    botMessage.className =
+                        "bot-message";
+
+
+                    botMessage.innerHTML =
+
+                        '<div class="bot-avatar">' +
+
+                        '🤖' +
+
+                        '</div>' +
+
+                        '<div class="message-text">' +
+
+                        botResponse +
+
+                        '</div>';
+
+
+                    chatbotMessages.appendChild(
+                        botMessage
+                    );
+
+
+                    chatbotMessages.scrollTop =
+
+                        chatbotMessages.scrollHeight;
+
+                },
+
+                500
+
+            );
+
+
+            chatbotMessages.scrollTop =
+
+                chatbotMessages.scrollHeight;
+
+        }
+
+
+        /* Button Click */
+
+        if (
+            chatbotSend
+        ) {
+
+            chatbotSend.addEventListener(
+                "click",
+                sendChatMessage
+            );
+
+        }
+
+
+        /* Enter Key */
+
+        if (
+            chatbotInput
+        ) {
+
+            chatbotInput.addEventListener(
+                "keypress",
+                function (
+                    event
+                ) {
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+                        sendChatMessage();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        /* Chess Responses */
+
+        function getChessResponse(
+            message
+        ) {
+
+            const question =
+                message.toLowerCase();
+
+
+            if (
+                question.includes(
+                    "hello"
+                )
+                ||
+                question.includes(
+                    "hi"
+                )
+            ) {
+
+                return
+
+                    "Hello! 👋 How can I help you improve your chess game? ♟️";
+
+            }
+
+
+            if (
+                question.includes(
+                    "opening"
+                )
+            ) {
+
+                return
+
+                    "A good beginner opening is to control the center with e4 or d4, develop your knights and bishops, and castle early.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "checkmate"
+                )
+            ) {
+
+                return
+
+                    "Checkmate happens when the king is in check and has no legal move to escape.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "castle"
+                )
+                ||
+                question.includes(
+                    "castling"
+                )
+            ) {
+
+                return
+
+                    "Castling moves your king to safety and activates your rook. Try to castle early when possible.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "queen"
+                )
+            ) {
+
+                return
+
+                    "The queen is the most powerful piece. Avoid bringing it out too early because your opponent can attack it and gain development.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "pawn"
+                )
+            ) {
+
+                return
+
+                    "Pawns control important squares and can be promoted when they reach the opposite side of the board.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "knight"
+                )
+            ) {
+
+                return
+
+                    "Knights move in an L-shape and are especially powerful in closed positions.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "bishop"
+                )
+            ) {
+
+                return
+
+                    "Bishops move diagonally and become stronger in open positions.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "rook"
+                )
+            ) {
+
+                return
+
+                    "Rooks are powerful on open files and especially strong when connected.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "draw"
+                )
+            ) {
+
+                return
+
+                    "A chess game can end in a draw through stalemate, repetition, insufficient material, agreement, or other official rules.";
+
+            }
+
+
+            if (
+                question.includes(
+                    "improve"
+                )
+                ||
+                question.includes(
+                    "better"
+                )
+            ) {
+
+                return
+
+                    "To improve at chess: practice tactics daily, study basic openings, review your games, and avoid unnecessary blunders.";
+
+            }
+
+
+            return
+
+                "🤖 I'm still learning! Try asking me about chess openings, checkmate, castling, pawns, queens, or how to improve at chess.";
+
+        }
+
+    }
+);
 

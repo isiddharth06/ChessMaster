@@ -763,8 +763,110 @@
 
 
 </footer>
+<!-- Chatbot Button -->
+
+<button
+    class="chatbot-toggle"
+    id="chatbot-toggle"
+>
+    🤖
+</button>
 
 
+<!-- Chatbot Window -->
+
+<div
+    class="chatbot-window"
+    id="chatbot-window"
+>
+
+
+    <!-- Header -->
+
+    <div class="chatbot-header">
+
+        <div class="chatbot-title">
+
+            <div class="chatbot-robot">
+                🤖
+            </div>
+
+            <div>
+
+                <h3>
+                    ChessMaster Assistant
+                </h3>
+
+                <span>
+                    Your Chess AI Assistant
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="chatbot-close"
+            id="chatbot-close"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+
+    <!-- Messages -->
+
+    <div
+        class="chatbot-messages"
+        id="chatbot-messages"
+    >
+
+        <div class="bot-message">
+
+            <div class="bot-avatar">
+                🤖
+            </div>
+
+            <div class="message-text">
+
+                Hello! 👋 I am your ChessMaster Assistant.
+
+                Ask me anything about chess! ♟️
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Input -->
+
+    <div class="chatbot-input-area">
+
+        <input
+            type="text"
+            id="chatbot-input"
+            placeholder="Ask about chess..."
+        >
+
+
+        <button
+            id="chatbot-send"
+        >
+            Send
+        </button>
+
+    </div>
+
+
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
 </body>
 
 </html>
